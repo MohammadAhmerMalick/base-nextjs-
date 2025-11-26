@@ -1,9 +1,12 @@
 "use client"
 
 import { useAppStore } from "@/frontend/store/provider"
+import { useId } from "react"
 import { toast } from "react-toastify"
+import { addTodo } from "./actions/todoAction"
 
 export default function Home() {
+  const id = useId()
   const {
     counter: { count },
     setCounter: {
@@ -17,22 +20,27 @@ export default function Home() {
 
   const handleIncrementCounter = () => {
     toast.success("IncrementCounter")
+    addTodo("current counter is " + count)
     incrementCounter()
   }
   const handleDecrementCounter = () => {
     toast.success("DecrementCounter")
+    addTodo("current counter is " + count)
     decrementCounter()
   }
   const handleIncrementByNumber = (x: number) => {
     toast.success("IncrementByNumber")
+    addTodo("current counter is " + count)
     incrementByNumber(x)
   }
   const handleDecrementByNumber = (x: number) => {
     toast.success("DecrementByNumber")
+    addTodo("current counter is " + count)
     decrementByNumber(x)
   }
   const handleResetCounter = () => {
     toast.success("ResetCounter")
+    addTodo("current counter is " + 0)
     resetCounter()
   }
 
